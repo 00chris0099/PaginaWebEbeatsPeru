@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a static website for the E Beats Perú real estate automation offering.
+This is a static website for E Beats Perú process consulting and automation services.
 
 - `index.html` contains the landing and the diagnostic quiz markup.
 - `config.js` contains the public brand, WhatsApp, booking and offer settings.

@@ -1,4 +1,4 @@
-# Landing inmobiliaria de E Beats Perú
+# Landing de consultoría de E Beats Perú
 
 Sitio estático en HTML, CSS y JavaScript. No necesita un proceso de compilación.
 
@@ -14,31 +14,28 @@ python -m http.server 3000 --bind 127.0.0.1
 
 - En `config.js` están la marca, el WhatsApp comercial con código de país, los mensajes prellenados, el enlace de reservas, el Pixel, los textos principales y los alcances. La propuesta y sus tarifas se comparten por separado.
 - Con `bookingUrl` vacío, la solicitud de cita se coordina por WhatsApp. Para añadir reserva directa al resultado del quiz, ingresa el enlace a un evento gratuito de la duración indicada en `offer.bookingMinutes`.
-- Para la demo, configura `whatsapp.demoNumber` solo si existe un número separado. Con el campo vacío, el enlace usa el número comercial y el mensaje solicita una prueba.
 - Si tienes una presentación aprobada para descarga pública, coloca una versión sin tarifas en `assets/` y configura su ruta en `proposalUrl`. Con el campo vacío, el bloque de descarga queda oculto.
 - Los colores están al inicio de `assets/inmobiliarias/landing.css`. El video de apoyo y los subtítulos tienen rutas independientes en `config.js`. Si retiras el video, deja `supportVideoUrl` vacío.
 
 ## Quiz de diagnóstico
 
-El quiz pregunta por el rol, el catálogo activo, las consultas semanales por WhatsApp, la necesidad principal y el plazo. La lógica en `assets/inmobiliarias/landing.js` prepara tres tipos de diagnóstico.
+El cuestionario pregunta por el rol, el tipo de negocio, el problema principal, el proceso actual y el plazo. La lógica en `assets/inmobiliarias/landing.js` propone un tema para la primera llamada.
 
-- **Evaluación de implementación.** Tiene una operación inmobiliaria activa, quiere empezar este mes y gestiona al menos seis propiedades o recibe al menos once consultas semanales.
-- **Revisión de proceso.** Tiene una operación inmobiliaria activa y puede beneficiarse de revisar qué conviene automatizar primero.
-- **Exploración.** Todavía arma su catálogo, está evaluando opciones o viene de otro rubro.
+- **Identificación del problema.** El negocio todavía define el proceso o quiere ubicar dónde pierde tiempo.
+- **Proceso prioritario este mes.** El negocio identifica un problema concreto y quiere atenderlo este mes.
+- **Revisión de un proceso.** El negocio identifica el proceso que quiere revisar y considera un plazo posterior.
 
-Cada perfil puede solicitar el diagnóstico. Las respuestas viven en memoria mientras la página esté abierta. WhatsApp abre un mensaje editable con el perfil, las cinco respuestas y los parámetros UTM de la sesión, si los hay.
+Las respuestas viven en memoria mientras la página esté abierta. WhatsApp abre un mensaje editable con el tema sugerido, las cinco respuestas y los parámetros UTM de la sesión, si los hay.
 
 ## Material visual por ubicación
 
-Las tres capturas entregadas se muestran como ejemplos ilustrativos. Las versiones WebP residen en `assets/inmobiliarias/`. Para reemplazarlas, usa contactos y propiedades de un entorno de prueba y mantén los datos de clientes fuera de las capturas.
+La portada muestra un proceso de ejemplo. La demo interactiva usa un caso de servicio técnico y el panel desplegable contiene las capturas ilustrativas de una inmobiliaria. Las versiones WebP residen en `assets/inmobiliarias/`.
 
 | Estado | Ubicación | Archivo y contenido |
 | --- | --- | --- |
-| Integrado | Mockup junto al titular | `asistente-whatsapp-{360,720}.webp`. Conversación vertical con una pregunta de calificación y dos horarios de visita. |
-| Integrado | Debajo de «Bandeja de asesores en Chatwoot» | `bandeja-inmobiliaria-{768,1536}.webp`. Bandeja horizontal con una conversación abierta, etiquetas y una visita agendada. El enlace permite abrir la versión grande. |
-| Integrado | Debajo de «Agenda y seguimiento con n8n» | `agenda-recordatorio-{768,1536}.webp`. Cita confirmada junto al recordatorio recibido por WhatsApp. El enlace permite abrir la versión grande. |
-| Opcional | Dentro del ejemplo de propiedad | `propiedad-demo.webp`, **1600 × 1000 px**. Una foto autorizada de sala o fachada, con buen encuadre y sin carteles, personas identificables, marcas de agua ni direcciones. Se usa dentro del mockup o del chat. |
-| Opcional | Video debajo de la demo | `demo-inmobiliaria.mp4`, **1920 × 1080 px**, de **45 a 90 segundos**. Graba una consulta, su calificación, la reserva y su aparición en Chatwoot o calendario. Incluye `demo-inmobiliaria.es.vtt` y una portada `demo-portada.webp` de **1280 × 720 px**. |
+| Integrado | «Ver conversación en el celular» | `asistente-whatsapp-720.webp`. Conversación vertical con una pregunta de calificación y dos horarios de visita. |
+| Integrado | «Bandeja de asesores en Chatwoot» | `bandeja-inmobiliaria-{768,1536}.webp`. Bandeja con una conversación abierta, etiquetas y una visita agendada. |
+| Integrado | «Agenda y seguimiento con n8n» | `agenda-recordatorio-{768,1536}.webp`. Cita confirmada junto al recordatorio recibido por WhatsApp. |
 
 El encabezado, el pie y el favicon ya usan los logos originales. Si tienes archivos maestros, puedes entregar el logo negro y rojo y el logo blanco en SVG con fondo transparente. La portada para compartir ya existe en **1200 × 630 px**. Los íconos de interfaz están en `assets/inmobiliarias/icons.svg` e incluyen WhatsApp, reloj, conversación, personas, edificio, flujo, catálogo, reporte, calendario, verificación y navegación.
 

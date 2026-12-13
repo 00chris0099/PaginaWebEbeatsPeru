@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const trackedUtmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   const campaign = readCampaign();
   const { offer } = settings;
-  const [minDays, maxDays] = offer.deliveryDays;
 
   function write(selector, content) {
     document.querySelectorAll(selector).forEach((element) => {
@@ -79,33 +78,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.fbq('init', id);
     track('ViewContent');
-  }
-
-  function renderPlans() {
-    const container = document.querySelector('[data-plans]');
-    if (!container) return;
-    const template = document.querySelector('#plan-template');
-
-    offer.plans.forEach((plan) => {
-      const card = template.content.firstElementChild.cloneNode(true);
-      const button = card.querySelector('.button');
-      const features = card.querySelector('.plan-features');
-      const catalogue = `Hasta ${plan.catalogueLimit} proyectos o propiedades.`;
-      const adjustments = `${offer.adjustmentDays} días de ajustes sin costo.`;
-
-      card.querySelector('h3').textContent = plan.name;
-      card.querySelector('.plan-summary').textContent = plan.summary;
-      card.classList.toggle('plan--recommended', Boolean(plan.recommended));
-      card.querySelector('.plan-recommendation').hidden = !plan.recommended;
-      button.classList.toggle('button--primary', Boolean(plan.recommended));
-
-      [catalogue, ...plan.features, adjustments].forEach((feature) => {
-        const item = document.createElement('li');
-        item.textContent = feature;
-        features.append(item);
-      });
-      container.append(card);
-    });
   }
 
   function initializeDemo() {
@@ -201,43 +173,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const questions = [
       {
-        label: 'Perfil',
-        title: '¿Cuál es tu rol?',
+        label: 'Rol',
+        title: '¿Qué rol tienes en el negocio?',
         choices: [
-          ['owner', 'Dirijo una inmobiliaria o desarrolladora'],
-          ['team', 'Trabajo en un equipo comercial inmobiliario'],
-          ['broker', 'Soy corredor inmobiliario independiente'],
-          ['other', 'Estoy explorando para otro tipo de negocio']
+          ['owner', 'Soy dueño o dirijo el negocio'],
+          ['team', 'Formo parte del equipo'],
+          ['independent', 'Trabajo por mi cuenta'],
+          ['advisor', 'Acompaño a otra empresa o proyecto']
         ]
       },
       {
-        label: 'Catálogo activo',
-        title: '¿Cuántas propiedades o proyectos gestionas hoy?',
+        label: 'Tipo de negocio',
+        title: '¿A qué se dedica tu negocio?',
         choices: [
-          ['none', 'Todavía estoy preparando el catálogo'],
-          ['small', 'De 1 a 5'],
-          ['medium', 'De 6 a 20'],
-          ['large', 'Más de 20']
+          ['services', 'Servicios profesionales o técnicos'],
+          ['commerce', 'Comercio físico o en línea'],
+          ['appointments', 'Servicios con citas o reservas'],
+          ['other', 'Otro rubro']
         ]
       },
       {
-        label: 'Consultas semanales por WhatsApp',
-        title: '¿Cuántas consultas reciben por WhatsApp en una semana?',
+        label: 'Problema principal',
+        title: '¿Dónde se pierde más tiempo?',
         choices: [
-          ['low', 'Hasta 10'],
-          ['regular', 'De 11 a 30'],
-          ['high', 'Más de 30'],
-          ['unknown', 'Todavía no lo medimos']
+          ['reply', 'Atender consultas y solicitudes'],
+          ['followup', 'Dar seguimiento a ventas, citas o pedidos'],
+          ['operations', 'Coordinar tareas o actualizar información'],
+          ['overall', 'Todavía quiero identificarlo']
         ]
       },
       {
-        label: 'Prioridad',
-        title: '¿Qué necesitas mejorar primero?',
+        label: 'Proceso actual',
+        title: '¿Cómo manejan ese trabajo hoy?',
         choices: [
-          ['reply', 'Responder y calificar las consultas'],
-          ['visits', 'Coordinar visitas y recordatorios'],
-          ['followup', 'Retomar las conversaciones pendientes'],
-          ['overall', 'Revisar todo el proceso comercial']
+          ['manual', 'Principalmente a mano'],
+          ['fragmented', 'Con varias herramientas y pasos manuales'],
+          ['automated', 'Hay una automatización que queremos mejorar'],
+          ['starting', 'El proceso todavía se está definiendo']
         ]
       },
       {
@@ -251,10 +223,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     ];
     const priorities = {
-      reply: 'cómo responder y calificar consultas',
-      visits: 'cómo coordinar visitas y confirmaciones',
-      followup: 'cómo recuperar conversaciones pendientes',
-      overall: 'en qué parte del proceso se pierden oportunidades'
+      reply: 'cómo entran las solicitudes y quién las responde',
+      followup: 'cómo se asignan, se actualizan y se cierran los pendientes',
+      operations: 'qué tareas se repiten y dónde se vuelve a ingresar información',
+      overall: 'en qué parte de la operación se acumula el trabajo'
     };
     const questionPanel = quiz.querySelector('[data-quiz-question]');
     const resultPanel = quiz.querySelector('[data-quiz-result]');
@@ -308,25 +280,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showResult() {
-      const [role, inventory, volume, priority, timeline] = answers.map(([key]) => key);
-      const hasActiveOperation = role !== 'other' && inventory !== 'none';
-      const canStartSoon = ['regular', 'high'].includes(volume) || ['medium', 'large'].includes(inventory);
-      let qualification = 'Revisión de proceso';
-      let heading = 'Definamos por dónde empezar';
-      let description = `Podemos revisar ${priorities[priority]} y qué conviene atender primero con el volumen actual.`;
+      const [, , priority, process, timeline] = answers.map(([key]) => key);
+      let consultationTopic = 'Revisión de un proceso';
+      let heading = 'Revisemos el proceso que elegiste';
+      let description = `En la llamada podemos revisar ${priorities[priority]} y decidir qué evidencia necesitamos para entender el problema.`;
 
-      if (!hasActiveOperation || timeline === 'explore') {
-        qualification = 'Exploración';
-        heading = 'Preparemos el siguiente paso';
-        description = `Podemos revisar qué necesitas tener listo antes de automatizar y conversar sobre ${priorities[priority]}.`;
-      } else if (timeline === 'now' && canStartSoon) {
-        qualification = 'Evaluación de implementación';
-        heading = 'Tu operación está lista para evaluar la implementación';
-        description = `Podemos revisar ${priorities[priority]} y qué haría falta para empezar este mes.`;
+      if (priority === 'overall' || process === 'starting') {
+        consultationTopic = 'Identificación del problema';
+        heading = 'Encontremos dónde se acumula el trabajo';
+        description = 'Podemos reconstruir un caso reciente, ubicar dónde se demora y elegir el primer proceso que vale la pena revisar.';
+      } else if (timeline === 'now') {
+        consultationTopic = 'Proceso prioritario este mes';
+        heading = 'Empecemos por el problema más urgente';
+        description = `Podemos revisar ${priorities[priority]} y acordar qué cambio tiene sentido evaluar este mes.`;
       }
 
       const summary = questions.map((question, index) => `${question.label}: ${answers[index][1]}`);
-      const message = [settings.whatsapp.bookingMessage, '', `Perfil del diagnóstico: ${qualification}`, ...summary].join('\n');
+      const message = [settings.whatsapp.bookingMessage, '', `Tema de la consultoría: ${consultationTopic}`, ...summary].join('\n');
       const url = whatsappLink(settings.whatsapp.number, message);
       whatsapp.hidden = !url;
       if (url) bindLink(whatsapp, url);
@@ -386,26 +356,15 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a.wordmark').forEach((link) => {
     link.setAttribute('aria-label', `${settings.brand}, inicio`);
   });
-  write('[data-offer-name]', offer.name);
   write('[data-headline]', offer.headline);
   write('[data-description]', offer.description);
-  write('[data-hero-note]', `Implementación en ${minDays} a ${maxDays} días.`);
-  write('[data-step-diagnosis]', `En ${offer.bookingMinutes} minutos revisamos cómo atiendes consultas y agendas visitas, y vemos dónde puede ayudarte el sistema.`);
-  write('[data-adjustment-feature]', `Guiamos a tus asesores y damos ${offer.adjustmentDays} días de ajustes sin costo después de la salida en vivo.`);
-  write('[data-delivery-terms]', `Salida en vivo en ${minDays} a ${maxDays} días.`);
-  write('[data-adjustment-terms]', `${offer.adjustmentDays} días de ajustes sin costo tras la salida en vivo.`);
-  write('[data-contact-description]', `Responde cinco preguntas sobre tu operación y solicita un diagnóstico gratuito de ${offer.bookingMinutes} minutos.`);
-  write('[data-demo-note]', settings.whatsapp.demoNumber ? 'Se abre el WhatsApp de demostración.' : 'Se abre el WhatsApp comercial para solicitar una prueba.');
+  write('[data-hero-note]', `Primera llamada de ${offer.bookingMinutes} minutos sin costo.`);
+  write('[data-contact-description]', `Responde cinco preguntas y solicita una primera llamada de ${offer.bookingMinutes} minutos sin costo.`);
   write('[data-privacy-email]', settings.privacyEmail);
   document.querySelectorAll('a[data-privacy-email]').forEach((link) => { link.href = `mailto:${settings.privacyEmail}`; });
 
-  renderPlans();
   document.querySelectorAll('[data-wa]').forEach((link) => {
-    const intent = link.dataset.wa;
-    const isDemo = intent === 'demo';
-    const number = isDemo && settings.whatsapp.demoNumber ? settings.whatsapp.demoNumber : settings.whatsapp.number;
-    const message = isDemo ? settings.whatsapp.demoMessage : settings.whatsapp.message;
-    bindLink(link, whatsappLink(number, message), true);
+    bindLink(link, whatsappLink(settings.whatsapp.number, settings.whatsapp.message), true);
   });
 
   if (settings.proposalUrl) {

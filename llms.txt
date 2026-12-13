@@ -1,13 +1,13 @@
 # E Beats Perú
 
-> Sistema de Respuesta y Agenda de Visitas con IA para inmobiliarias y corredores en Perú.
+> Consultoría de procesos y automatización con IA para negocios en Perú.
 
-El asistente responde por WhatsApp todo el día, califica interesados y agenda visitas. El equipo comercial gestiona conversaciones en Chatwoot y puede intervenir. Las automatizaciones en n8n cubren recordatorios y, según el plan, seguimiento, avisos o conexión de formularios y anuncios.
+E Beats Perú empieza con una primera conversación y una consultoría para identificar problemas en el trabajo diario. La consultoría entrega un mapa del proceso, oportunidades priorizadas, una revisión de accesos y datos y una hoja de ruta. Según el diagnóstico y el alcance acordado, el equipo puede implementar mejoras en atención, ventas, operación interna y reportes.
 
 - [Inicio](https://xn--ebeatsper-e9a.tech/)
-- [Cómo funciona](https://xn--ebeatsper-e9a.tech/#como-funciona)
+- [Cómo trabajamos](https://xn--ebeatsper-e9a.tech/#como-funciona)
 - [Ejemplo ilustrativo](https://xn--ebeatsper-e9a.tech/#demo)
 - [Alcances de implementación](https://xn--ebeatsper-e9a.tech/#planes)
-- [Quiz y diagnóstico gratuito](https://xn--ebeatsper-e9a.tech/#contacto)
+- [Primera llamada sin costo](https://xn--ebeatsper-e9a.tech/#contacto)
 - [Política de privacidad](https://xn--ebeatsper-e9a.tech/pages/politica-de-privacidad.html)
 - [Términos](https://xn--ebeatsper-e9a.tech/pages/terminos.html)
