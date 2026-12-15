@@ -9,8 +9,8 @@ window.EBEATS = {
   bookingUrl: '',
   metaPixelId: '',
   proposalUrl: '',
-  supportVideoUrl: '/assets/inmobiliarias/video-apoyo.mp4',
-  supportVideoCaptions: '/assets/inmobiliarias/video-apoyo.es.vtt',
+  supportVideoUrl: 'https://cdlzvcxsfvhwaqopbfci.supabase.co/storage/v1/object/public/videos/E-Beats-Peru-Visita-Tecnica-V2.mp4',
+  supportVideoCaptions: '/assets/inmobiliarias/video-apoyo.es.vtt?v=2',
   privacyEmail: 'anchillo00@gmail.com',
   offer: {
     headline: '¿Dónde se atasca tu negocio?',
